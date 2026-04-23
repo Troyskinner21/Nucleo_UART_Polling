@@ -91,6 +91,11 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
+  /* Startup blink — confirms flash succeeded without needing a serial terminal */
+  // HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_SET);
+  // HAL_Delay(500);
+  // HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_RESET);
+
   /* Confirm driver is alive — visible in any serial terminal at 115200 8N1 */
   UART_Blocking_TransmitString(&huart2, "UART Blocking Driver Init\r\n", 1000);
 
@@ -109,12 +114,18 @@ int main(void)
 
     /* Wait for a newline-terminated line from the terminal (5 second timeout)
      * Type anything in your serial terminal and press Enter
-     * The Nucleo echoes it back and toggles the green LED (LD2) on each success
+     * The Nucleo echoes it back and blinks the green LED twice if successful
      * Timeout is not an error — the loop simply retries                      */
-    if (UART_Blocking_ReceiveUntil(&huart2, echoBuf, sizeof(echoBuf), '\n', 5000) == UART_BLOCKING_OK)
+    if (UART_Blocking_ReceiveUntil(&huart2, echoBuf, sizeof(echoBuf), '\r', 5000) == UART_BLOCKING_OK)
     {
         UART_Blocking_TransmitString(&huart2, (char *)echoBuf, 1000); //echoBuf is 64 bytes. It can be casted to any datatype as long as it's < 64 bytes
-        HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
+        HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_SET);
+        HAL_Delay(500);
+        HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_RESET);
+        HAL_Delay(500);
+        HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_SET);
+        HAL_Delay(500);
+        HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_RESET);
     }
 
   }
