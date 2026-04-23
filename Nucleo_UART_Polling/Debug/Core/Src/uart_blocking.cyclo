@@ -1,0 +1,7 @@
+../Core/Src/uart_blocking.c:7:22:UART_Blocking_Init	2
+../Core/Src/uart_blocking.c:29:22:UART_Blocking_TransmitString	3
+../Core/Src/uart_blocking.c:45:22:UART_Blocking_TransmitBuffer	4
+../Core/Src/uart_blocking.c:60:22:UART_Blocking_TransmitNumber	3
+../Core/Src/uart_blocking.c:81:22:UART_Blocking_ReceiveByte	3
+../Core/Src/uart_blocking.c:95:22:UART_Blocking_ReceiveBuffer	4
+../Core/Src/uart_blocking.c:111:22:UART_Blocking_ReceiveUntil	6

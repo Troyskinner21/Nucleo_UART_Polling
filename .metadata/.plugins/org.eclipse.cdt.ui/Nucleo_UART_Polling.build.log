@@ -1,0 +1,17 @@
+20:00:30 **** Incremental Build of configuration Debug for project Nucleo_UART_Polling ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L476xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "Nucleo_UART_Polling.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\troys\STM32CubeIDE\Nucleo_UART_Polling\Nucleo_UART_Polling\STM32L476RGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Nucleo_UART_Polling.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Nucleo_UART_Polling.elf
+ 
+arm-none-eabi-size  Nucleo_UART_Polling.elf 
+arm-none-eabi-objdump -h -S Nucleo_UART_Polling.elf  > "Nucleo_UART_Polling.list"
+   text	   data	    bss	    dec	    hex	filename
+  13444	     12	   1708	  15164	   3b3c	Nucleo_UART_Polling.elf
+Finished building: default.size.stdout
+ 
+Finished building: Nucleo_UART_Polling.list
+ 
+
+20:00:30 Build Finished. 0 errors, 0 warnings. (took 830ms)
+
