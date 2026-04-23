@@ -113,7 +113,7 @@ int main(void)
      * Timeout is not an error — the loop simply retries                      */
     if (UART_Blocking_ReceiveUntil(&huart2, echoBuf, sizeof(echoBuf), '\n', 5000) == UART_BLOCKING_OK)
     {
-        UART_Blocking_TransmitString(&huart2, (char *)echoBuf, 1000);
+        UART_Blocking_TransmitString(&huart2, (char *)echoBuf, 1000); //echoBuf is 64 bytes. It can be casted to any datatype as long as it's < 64 bytes
         HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
     }
 
