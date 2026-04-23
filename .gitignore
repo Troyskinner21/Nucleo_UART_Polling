@@ -1,0 +1,16 @@
+# Build outputs
+Debug/
+Release/
+
+# Object and dependency files
+*.o
+*.d
+*.su
+*.cyclo
+
+# Compiled binaries
+*.elf
+*.hex
+*.bin
+*.list
+*.map
